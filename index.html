@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Company</title>
+    <link rel="stylesheet" href="css/main.css"/>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <div>
+                <img src="img/logo.png" alt="logo">
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>
+                        С помощью нас <br>
+                        вы можете создать то, о чем <br>
+                        <span class="hero-span"> желаете!</span>
+                    </h1>
+                    <p class="hero-description">
+                        Наши возможности + опыт позволят Вам достичь <br>
+                        огрмного успеха. Мы верим в вас! И знаем это на <br>
+                        все 100%. Вас не остановить!
+                    </p>   
+                    <div class="btn">
+                    <button class="cta-button">Узнать больше...</button>
+                    </div>
+                </div>
+                <div class="hero-image animate__animated animate__slideInRight" >
+                    <img src="img/header-img.png" alt="tel">
+                </div>    
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+        const teli = document.querySelector('.hero-image');
+        
+        teli.addEventListener('click', function() {
+            setTimeout(() => {
+                teli.style.opacity = '0'; 
+            }, 2000); 
+        });
+    </script>
+      
+    <section class="main">
+        <div class="container">
+            <h2 class="title-topic">
+                Что вам необходимо?
+            </h2>
+            <div class="grid">
+                <div class="grid-item">
+                    <img class="animate__animated animate__rotateIn" src="img/f3.png" alt="">
+                    <h3 class="h3-title">Первый блок</h3>
+                    <p >Lurem,ipsum dolor sit amet consectutur<br>adipisicing elit</p>
+                    
+                </div>
+
+                <div class="grid-item">
+                    <img class="animate__animated animate__rotateIn" src="img/f4.png" alt="">
+                    <h3 class="h3-title">Второй блок</h3>
+                    <p >Lurem,ipsum dolor sit amet consectutur<br>adipisicing elit?</p>
+                    
+                   
+                </div>
+                <div class="grid-item">
+                    <img class="animate__animated animate__rotateIn" src="img/f5.png" alt="">
+                    <h3 class="h3-title">Третий блок</h3>
+                    <p >Lurem,ipsum dolor sit amet consectutur<br>adipisicing elit!</p>
+                    
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="subscription-form">
+        <div class="container">
+            <h2 class="title-topic">
+                Подписка на рассылку
+            </h2>
+            <form id="subscriptionForm" action="#" method="post" enctype="multipart/form-data" novalidate>
+                <div class="form-cel">
+
+                    <div class="sub-cel">               
+                        <input type="text" class="form-cell-item" name="name" value="" placeholder="   Имя" > <br>
+                        <div class="error" id="nameError"></div>
+                    </div>
+
+                    <div class="sub-cel">
+                        <input type="email" class="form-cell-item" name="mail" value="" placeholder="   Введите свой E-mail" > <br>
+                        <div class="error" id="emailError"></div>
+                    </div>
+
+                    <div class="sub-cel">
+                        <input type="number" class="form-cell-item" name="age" value="" placeholder="   Возраст"><br>
+                        <div class="error" id="ageError"></div>
+                    </div> 
+                    
+                    <div class="sub-cel">
+                        <label>Ваш пол:</label>
+                        <input type="radio" id="male" name="gender" value="male">
+                        <label for="male">Мужской</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Женский</label><br>
+                        <div class="error" id="genderError"></div>
+                    </div> 
+
+                    <div class="sub-cel">
+                        <label>Выберите ваши интересы:</label><br>
+                        <input type="checkbox" id="news" name="interests" value="news">
+                        <label for="news">Новости</label><br>
+                        <input type="checkbox" id="offers" name="interests" value="offers">
+                        <label for="offers">Специальные предложения</label><br>
+                        <input type="checkbox" id="updates" name="interests" value="updates">
+                        <label for="updates">Обновления</label><br>
+                    </div>
+
+                    <div class="sub-cel">
+                        <label for="format">Предпочтительный формат рассылки:</label>
+                        <select id="format" name="format" class="form-cell-item" required>
+                            <option value="html">HTML</option>
+                            <option value="Текст">Текст</option>
+                        </select><br>
+                    </div>
+
+                    <button class="but-form" type="submit">Отправить форму</button>
+                </div>
+            </form>
+            
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('subscriptionForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const name = document.querySelector('input[name="name"]').value.trim();
+            const email = document.querySelector('input[name="mail"]').value.trim();
+            const age = document.querySelector('input[name="age"]').value.trim();
+            const gender = document.querySelector('input[name="gender"]:checked');
+            const format = document.getElementById('format').value;
+            
+            let valid = true;
+         
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('ageError').textContent = '';
+            document.getElementById('genderError').textContent = '';
+
+            if (name === '') {
+                document.getElementById('nameError').textContent = 'Имя обязательно для заполнения.';
+                valid = false;
+            } 
+
+            if (email === '') {
+                document.getElementById('emailError').textContent = 'Email обязательно для заполнения.';
+                valid = false;
+            } else if (!/\S+@\S+\.\S+/.test(email)) {
+                document.getElementById('emailError').textContent = 'Введите корректный email.';
+                valid = false;
+            }
+
+            if (age === '') {
+                document.getElementById('ageError').textContent = 'Введите возраст';
+                valid = false;}
+            else if (age && (age < 0 || age > 120)) {
+                document.getElementById('ageError').textContent = 'Введите корректный возраст.';
+                valid = false;
+            }
+        
+            if (!gender) {
+                document.getElementById('genderError').textContent = 'Выберите ваш пол.';
+                valid = false;
+            }
+
+            if (valid) {
+                const interests = [];
+                document.querySelectorAll('input[name="interests"]:checked').forEach((checkbox) => {
+                    interests.push(checkbox.value);
+                });
+
+                const resultMessage = `
+                    Имя: ${name}
+                    Email: ${email}
+                    Возраст: ${age}
+                    Пол: ${gender.value}
+                    Интересы: ${interests.join(', ') || 'Нет'}
+                    Предпочтительный формат: ${format}
+                    Форма успешно отправлена!
+                `;
+                alert(resultMessage); 
+                
+                }
+            });
+    </script>
+
+
+    <script>
+        const button = document.querySelector('.but-form');
+
+        button.addEventListener('click', function() {
+        button.style.backgroundColor = '#ff5733'; 
+        button.style.color = '#fff'; 
+        button.style.transform = 'translateY(70px)';    
+        });
+    </script>
+
+
+    <section class="forma-user">
+        <div class="container">
+            <h2 class="title-topic">
+                Форма заказа обратного звонка
+            </h2>
+            <form  action="#" method="post" enctype="multipart/form-data">
+                <div class="form-cell">
+                    
+                        <input type="text" class="form-cell-item" name="name" value="" placeholder="   Имя" required minlength="2" maxlength="50" title="Введите имя"> <br>
+                    
+                        <input type="email" class="form-cell-item" name="mail" value="" placeholder="   Введите свой E-mail" required title="Введите адрес электронной почты"> <br>
+                        
+                        <input type="tel" class="form-cell-item" name="tel" value="" placeholder="   Телефон" required pattern="\d{3}-(\d{3})-\d{3}" title="Введите номер телефона в формате: 000-000-000"><br>
+                    
+                        <input type="text" class="form-cell-item" name="tema" value="" placeholder="   Какая тема Вас интересует?" required minlength="5" maxlength="100"> 
+
+                        <button class="but-form" type="submit">Отправить форму</button>
+                    
+                </div>
+        </form>
+        </div>
+
+    </section>
+
+
+    <section class="footer">
+
+        <div class="container">
+            <p class="text_four">
+               &copy Все на этом сайте защищено
+            </p>
+        </div>
+
+    </section>
+</body>
+</html>
